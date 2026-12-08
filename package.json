@@ -1,0 +1,20 @@
+{
+  "name": "storage-erofs-compressed-page-read-validator",
+  "version": "2.0.0",
+  "description": "EROFS 压缩 cluster 随机读、有界 LRU 持久化缓存、元数据/版本损坏定位与吞吐验收（含真实 erofs-utils 交叉探针与镜像切片压测）",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:campaign": "node --test acceptance/campaign.js",
+    "acceptance": "node --expose-gc bin/erofs-validate.js acceptance",
+    "acceptance:quick": "node bin/erofs-validate.js acceptance --quick",
+    "benchmark": "node --expose-gc bin/erofs-validate.js benchmark",
+    "scan": "node bin/erofs-validate.js scan",
+    "slice": "node bin/erofs-validate.js slice",
+    "run-checks": "bash run_checks.sh"
+  },
+  "license": "MIT"
+}

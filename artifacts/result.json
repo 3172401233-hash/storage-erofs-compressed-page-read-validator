@@ -1,0 +1,24 @@
+{
+  "uid": "72421",
+  "harness": "Codex CLI",
+  "snapshotUrl": "https://github.com/3172401233-hash/storage-erofs-compressed-page-read-validator/commit/257cf9ec8b92ac6d8e500b736106249672649927",
+  "harnessVersion": "codex-cli 0.167.1",
+  "operatingSystem": "Ubuntu 26.04.1 LTS",
+  "operatingSystemCell": [
+    "MacOS/Linux"
+  ],
+  "outputDirectory": "/home/ziyou/feedback/uid72421",
+  "wslDistro": "Ubuntu",
+  "B": {
+    "success": true,
+    "side": "B",
+    "distro": "Ubuntu",
+    "sessionId": "01a24c3b-79d0-7e53-a716-7316fe4e450c",
+    "turnId": "01a24c3b-7a07-7dd3-b65c-86e6c3f06654",
+    "commitSha": "84654a96d5962bfbc843f4e64cbfb9f4852ed92d",
+    "commitUrl": "https://github.com/3172401233-hash/storage-erofs-compressed-page-read-validator/commit/84654a96d5962bfbc843f4e64cbfb9f4852ed92d",
+    "remoteBranch": "72421-B",
+    "tracePath": "/home/ziyou/feedback/uid72421/artifacts/trace.jsonl",
+    "attempts": 2
+  }
+}

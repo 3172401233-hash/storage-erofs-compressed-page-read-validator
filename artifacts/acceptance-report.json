@@ -1,0 +1,374 @@
+{
+  "schema": "erofs-acceptance-report/v1",
+  "uid": "72421",
+  "preset": "standard",
+  "generatedAt": "2026-12-08T18:38:24.547Z",
+  "durationMs": 17799,
+  "environment": {
+    "node": "v24.16.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpuCount": 16,
+    "loadAverage": [
+      1.42,
+      1.09,
+      1.45
+    ]
+  },
+  "thresholds": {
+    "throughputRatioCompressedVsBaseline": 0.8,
+    "localizationMs": 3000,
+    "cacheGrowth": "bounded by maxEntries/maxBytes (asserted per check)"
+  },
+  "overall": "PASS",
+  "counts": {
+    "total": 7,
+    "pass": 7,
+    "fail": 0,
+    "skip": 0
+  },
+  "checks": [
+    {
+      "name": "random-read-oracle-and-stale-regression",
+      "status": "PASS",
+      "durationMs": 277.7,
+      "summary": "12060 reads matched oracle; repeat-order and aliasing checks passed"
+    },
+    {
+      "name": "cache-bypass-coherence-after-corruption",
+      "status": "PASS",
+      "durationMs": 20.9,
+      "summary": "9 corruption/coherence scenarios; cached and bypass outcomes agree; no stale content served",
+      "matrixSize": 9
+    },
+    {
+      "name": "cache-bounded-not-linear-with-reads",
+      "status": "PASS",
+      "durationMs": 462.6,
+      "summary": "cache capped at 96 entries (max observed 96); snapshot 96→96; evictions 2253",
+      "capEntries": 96,
+      "maxObservedEntries": 96,
+      "snapshotEntries": 96,
+      "snapshotEntriesAfterReread": 96,
+      "checkpoints": [
+        {
+          "round": 0,
+          "size": 96,
+          "bytes": 1572864
+        },
+        {
+          "round": 1,
+          "size": 96,
+          "bytes": 1572864
+        },
+        {
+          "round": 2,
+          "size": 96,
+          "bytes": 1572864
+        }
+      ],
+      "heapUsedMB": 10.7,
+      "rssMB": 177.8,
+      "evictions": 2253
+    },
+    {
+      "name": "random-read-throughput-80pct-of-uncompressed-baseline",
+      "status": "PASS",
+      "durationMs": 10101.3,
+      "summary": "compressed warm 633.21 MiB/s vs uncompressed baseline 598.08 MiB/s (ratio 1.0587 >= 0.8); raw-buffer ceiling ratio 0.5496 (raw 1152.08 MiB/s)",
+      "ratio": 1.0587,
+      "threshold": 0.8,
+      "rawMiBps": 1152.08,
+      "compressedMiBps": 633.21,
+      "uncompressedReaderMiBps": 598.08,
+      "rawCeilingRatio": 0.5496
+    },
+    {
+      "name": "single-corruption-localization-under-3s",
+      "status": "PASS",
+      "durationMs": 4302.6,
+      "summary": "scanned 4096 clusters; max localization 64.732ms (limit 3000ms); blob/version/semantic corruptions all located",
+      "maxDurationMs": 64.732,
+      "limitMs": 3000,
+      "clusters": 4096,
+      "durationsMs": [
+        64.732,
+        58.894,
+        54.579,
+        64.132
+      ],
+      "deepScanDurationMs": 338.607
+    },
+    {
+      "name": "sliced-image-cache-clear-random-io-stress",
+      "status": "PASS",
+      "durationMs": 2486.5,
+      "summary": "50 slices; 9000 random reads + cache clear/restore verified; slice corruption in cluster 10 located in 18.812ms and isolated",
+      "imageBytes": 12915195,
+      "sliceSize": 262144,
+      "sliceCount": 50,
+      "randomOperations": 9000,
+      "restoredCacheHits": 59,
+      "corruptionLocalizationMs": 18.812
+    },
+    {
+      "name": "real-erofs-toolchain-cross-check",
+      "status": "PASS",
+      "durationMs": 0,
+      "summary": "fsck.erofs (erofs-utils) 1.9 built real lz4 image (1056768B); fsck extract oracle match; superblock corruption detected (exit 1) via vendor",
+      "probe": {
+        "available": true,
+        "ok": true,
+        "toolSource": "vendor",
+        "toolVersion": "fsck.erofs (erofs-utils) 1.9",
+        "imageBytes": 1056768,
+        "cleanFsckExit": 0,
+        "cleanExtractMatchesOracle": true,
+        "superblockCorruptionDetected": true,
+        "badFsckExit": 1,
+        "badFsckOutputTail": "<E> erofs: cannot find valid erofs superblock | <E> erofs: failed to read superblock"
+      }
+    }
+  ],
+  "metrics": {
+    "correctnessOperations": 12060,
+    "coherenceMatrix": [
+      {
+        "label": "blob-bit-rot",
+        "cached": "CompressionCorruptionError:BLOB_CHECKSUM_MISMATCH",
+        "bypass": "CompressionCorruptionError:BLOB_CHECKSUM_MISMATCH",
+        "consistent": true
+      },
+      {
+        "label": "shared-memory-cache-blob-rot",
+        "cached": "CompressionCorruptionError:BLOB_CHECKSUM_MISMATCH",
+        "bypass": "same-authoritative-path",
+        "consistent": true
+      },
+      {
+        "label": "metadata-checksum-tamper",
+        "cached": "CompressionCorruptionError:CHECKSUM_MISMATCH",
+        "bypass": "CompressionCorruptionError:CHECKSUM_MISMATCH",
+        "consistent": true
+      },
+      {
+        "label": "metadata-algorithm-tamper",
+        "cached": "CorruptIndexError:BAD_INDEX_ALGORITHM",
+        "bypass": "CorruptIndexError:BAD_INDEX_ALGORITHM",
+        "consistent": true
+      },
+      {
+        "label": "cluster-version-mismatch",
+        "cached": "VersionMismatchError:CLUSTER_VERSION_MISMATCH",
+        "bypass": "VersionMismatchError:CLUSTER_VERSION_MISMATCH",
+        "consistent": true
+      },
+      {
+        "label": "metadata-size-tamper",
+        "cached": "CorruptIndexError:BAD_INDEX_SIZE",
+        "bypass": "CorruptIndexError:BAD_INDEX_SIZE",
+        "consistent": true
+      },
+      {
+        "label": "dangling-file-reference",
+        "cached": "CorruptIndexError:CLUSTER_INDEX_OUT_OF_RANGE",
+        "bypass": "same",
+        "consistent": true
+      },
+      {
+        "label": "polluted-snapshot-self-heal",
+        "cached": "reject+decompress+oracle",
+        "bypass": "oracle",
+        "consistent": true
+      },
+      {
+        "label": "cache-fingerprint-version-change",
+        "cached": "reject+heal",
+        "bypass": "oracle",
+        "consistent": true
+      }
+    ],
+    "cacheBound": {
+      "capEntries": 96,
+      "maxObservedEntries": 96,
+      "snapshotEntries": 96,
+      "snapshotEntriesAfterReread": 96,
+      "checkpoints": [
+        {
+          "round": 0,
+          "size": 96,
+          "bytes": 1572864
+        },
+        {
+          "round": 1,
+          "size": 96,
+          "bytes": 1572864
+        },
+        {
+          "round": 2,
+          "size": 96,
+          "bytes": 1572864
+        }
+      ],
+      "heapUsedMB": 10.7,
+      "rssMB": 177.8,
+      "evictions": 2253
+    },
+    "benchmark": {
+      "schema": "erofs-benchmark/v1",
+      "generatedAt": "2026-12-08T18:38:17.611Z",
+      "config": {
+        "logicalBytes": 33554432,
+        "operations": 100000,
+        "rounds": 5,
+        "warmupOperations": 10000,
+        "seed": 20261209,
+        "algorithm": "deflate",
+        "thresholdRatio": 0.8,
+        "totalPages": 8192
+      },
+      "rawBaseline": {
+        "name": "raw-uncompressed-buffer",
+        "elapsedMs": 339.06,
+        "operationsPerSecond": 294933,
+        "mebibytesPerSecond": 1152.08,
+        "samples": [
+          {
+            "elapsedMs": 306.66,
+            "operationsPerSecond": 326094,
+            "mebibytesPerSecond": 1273.8
+          },
+          {
+            "elapsedMs": 339.06,
+            "operationsPerSecond": 294933,
+            "mebibytesPerSecond": 1152.08
+          },
+          {
+            "elapsedMs": 340.467,
+            "operationsPerSecond": 293714,
+            "mebibytesPerSecond": 1147.32
+          },
+          {
+            "elapsedMs": 347.685,
+            "operationsPerSecond": 287617,
+            "mebibytesPerSecond": 1123.5
+          },
+          {
+            "elapsedMs": 325.75,
+            "operationsPerSecond": 306984,
+            "mebibytesPerSecond": 1199.16
+          }
+        ],
+        "probeSink": 129
+      },
+      "uncompressedReader": {
+        "name": "reader-uncompressed-alg-none",
+        "elapsedMs": 653.135,
+        "operationsPerSecond": 153108,
+        "mebibytesPerSecond": 598.08,
+        "samples": [
+          {
+            "elapsedMs": 778.278,
+            "operationsPerSecond": 128489,
+            "mebibytesPerSecond": 501.91
+          },
+          {
+            "elapsedMs": 594.99,
+            "operationsPerSecond": 168070,
+            "mebibytesPerSecond": 656.52
+          },
+          {
+            "elapsedMs": 653.135,
+            "operationsPerSecond": 153108,
+            "mebibytesPerSecond": 598.08
+          },
+          {
+            "elapsedMs": 592.625,
+            "operationsPerSecond": 168741,
+            "mebibytesPerSecond": 659.14
+          },
+          {
+            "elapsedMs": 667.691,
+            "operationsPerSecond": 149770,
+            "mebibytesPerSecond": 585.04
+          }
+        ],
+        "probeSink": 129
+      },
+      "compressedReader": {
+        "name": "reader-compressed-deflate-warm-cache",
+        "elapsedMs": 616.894,
+        "operationsPerSecond": 162102,
+        "mebibytesPerSecond": 633.21,
+        "samples": [
+          {
+            "elapsedMs": 779.022,
+            "operationsPerSecond": 128366,
+            "mebibytesPerSecond": 501.43
+          },
+          {
+            "elapsedMs": 616.894,
+            "operationsPerSecond": 162102,
+            "mebibytesPerSecond": 633.21
+          },
+          {
+            "elapsedMs": 702.02,
+            "operationsPerSecond": 142446,
+            "mebibytesPerSecond": 556.43
+          },
+          {
+            "elapsedMs": 582.841,
+            "operationsPerSecond": 171573,
+            "mebibytesPerSecond": 670.21
+          },
+          {
+            "elapsedMs": 566.936,
+            "operationsPerSecond": 176387,
+            "mebibytesPerSecond": 689.01
+          }
+        ],
+        "probeSink": 129
+      },
+      "ratios": {
+        "compressedVsRawBaseline": 0.5496,
+        "uncompressedReaderVsRawBaseline": 0.5191,
+        "compressedVsUncompressedReader": 1.0587
+      },
+      "sinkMatch": true,
+      "thresholdRatio": 0.8,
+      "passed": true
+    },
+    "localization": {
+      "clusters": 4096,
+      "durationsMs": [
+        64.732,
+        58.894,
+        54.579,
+        64.132
+      ],
+      "maxDurationMs": 64.732,
+      "limitMs": 3000,
+      "deepScanDurationMs": 338.607
+    },
+    "sliceStress": {
+      "imageBytes": 12915195,
+      "sliceSize": 262144,
+      "sliceCount": 50,
+      "randomOperations": 9000,
+      "restoredCacheHits": 59,
+      "corruptionLocalizationMs": 18.812
+    },
+    "realErofsProbe": {
+      "available": true,
+      "ok": true,
+      "toolSource": "vendor",
+      "toolVersion": "fsck.erofs (erofs-utils) 1.9",
+      "imageBytes": 1056768,
+      "cleanFsckExit": 0,
+      "cleanExtractMatchesOracle": true,
+      "superblockCorruptionDetected": true,
+      "badFsckExit": 1,
+      "badFsckOutputTail": "<E> erofs: cannot find valid erofs superblock | <E> erofs: failed to read superblock"
+    }
+  }
+}
